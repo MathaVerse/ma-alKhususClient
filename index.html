@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="id"><head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Ma&#39;al Pictures — Link Khusus Klien</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
@@ -102,6 +102,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     [hidden] { display: none !important; }
     html { scroll-behavior: smooth; }
+    html, body { touch-action: pan-x pan-y; }
   </style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased">
@@ -267,7 +268,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- COMPONENT: button-with-icon -->
           <a href="#top" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-secondary text-on-secondary font-label text-label-lg hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_upward</span>
-            <span data-design-text-token="label-lg">Kembali</span>
+            <span data-design-text-token="label-lg">Kembali ke Atas</span>
           </a>
         </div>
       </section>
@@ -281,6 +282,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     </main>
   </div>
-
-
+  <script>
+    (function () {
+      document.addEventListener('wheel', function (e) {
+        if (e.ctrlKey) e.preventDefault();
+      }, { passive: false });
+      document.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && (e.key === '+' || e.key === '-' || e.key === '=' || e.key === '0')) {
+          e.preventDefault();
+        }
+      });
+      document.addEventListener('touchstart', function (e) {
+        if (e.touches && e.touches.length > 1) e.preventDefault();
+      }, { passive: false });
+      document.addEventListener('gesturestart', function (e) {
+        e.preventDefault();
+      });
+    })();
+  </script>
 <iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe><iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>
