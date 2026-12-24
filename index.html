@@ -242,7 +242,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </h2>
           <!-- COMPONENT: badge-numeric -->
           <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-full bg-secondary text-on-secondary border border-secondary font-label text-label-sm">
-            <span data-design-text-token="label-sm">4 Tautan</span>
+            <span data-design-text-token="label-sm">3 Tautan</span>
           </span>
         </div>
 
@@ -287,20 +287,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </header>
             </div>
             <span class="material-symbols-outlined text-primary text-title-lg shrink-0" aria-hidden="true">arrow_downward</span>
-          </a>
-
-          <!-- 4. Kembali ke WhatsApp -->
-          <a href="https://wa.me/6285828342928" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-full bg-surface/75 backdrop-blur-md border border-primary/25 shadow-sm rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md hover:border-primary hover:bg-surface/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
-            <div class="flex items-center gap-gutter-md">
-              <div class="w-10 h-10 rounded-full bg-primary/15 border border-primary/25 flex items-center justify-center text-secondary shrink-0">
-                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
-              </div>
-              <header class="flex flex-col">
-                <h3 class="font-title text-title-md text-secondary" data-design-text-token="title-md">Kembali ke WhatsApp</h3>
-                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Lanjutkan diskusi bersama admin</p>
-              </header>
-            </div>
-            <span class="material-symbols-outlined text-primary text-title-lg shrink-0" aria-hidden="true">arrow_forward</span>
           </a>
         </nav>
       </section>
@@ -397,25 +383,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
-      <!-- 4. Kontak Singkat: Instagram & Gmail -->
-      <section aria-label="Media sosial dan email Ma&#39;al Pictures" class="grid grid-cols-2 items-stretch gap-gutter-md">
-        <a href="https://www.instagram.com/maalpictures/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener noreferrer" class="h-full bg-surface/75 backdrop-blur-md border border-primary/25 shadow-sm rounded-md p-gutter-md flex items-center gap-gutter-sm hover:border-primary hover:bg-surface/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
+      <!-- 5. Kontak Singkat: WhatsApp, Instagram & Email -->
+      <section aria-label="WhatsApp, media sosial, dan email Ma&#39;al Pictures" class="grid grid-cols-3 items-stretch gap-gutter-sm">
+        <a href="https://wa.me/6285828342928" target="_blank" rel="noopener noreferrer" class="h-full bg-surface/75 backdrop-blur-md border border-primary/25 shadow-sm rounded-md p-gutter-sm flex flex-col items-center text-center justify-center gap-gutter-xs hover:border-primary hover:bg-surface/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
           <div class="w-8 h-8 rounded-full bg-primary/15 border border-primary/25 flex items-center justify-center text-secondary shrink-0">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_library</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
           </div>
-          <div class="flex flex-col min-w-0">
-            <span class="font-title text-title-md text-secondary" data-design-text-token="title-md">Instagram</span>
-            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">@maalpictures</span>
+          <div class="flex flex-col w-full min-w-0">
+            <span class="font-title text-title-md text-secondary truncate" data-design-text-token="title-md">WhatsApp</span>
+            <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Chat Admin</span>
           </div>
         </a>
 
-        <a href="mailto:maalpictures@gmail.com?subject=Pertanyaan%20Layanan%20Ma&#39;al%20Pictures" class="h-full bg-surface/75 backdrop-blur-md border border-primary/25 shadow-sm rounded-md p-gutter-md flex items-center gap-gutter-sm hover:border-primary hover:bg-surface/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
+        <a href="https://www.instagram.com/maalpictures/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener noreferrer" class="h-full bg-surface/75 backdrop-blur-md border border-primary/25 shadow-sm rounded-md p-gutter-sm flex flex-col items-center text-center justify-center gap-gutter-xs hover:border-primary hover:bg-surface/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
+          <div class="w-8 h-8 rounded-full bg-primary/15 border border-primary/25 flex items-center justify-center text-secondary shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_library</span>
+          </div>
+          <div class="flex flex-col w-full min-w-0">
+            <span class="font-title text-title-md text-secondary truncate" data-design-text-token="title-md">Instagram</span>
+            <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">@maalpictures</span>
+          </div>
+        </a>
+
+        <a href="mailto:maalpictures@gmail.com?subject=Pertanyaan%20Layanan%20Ma&#39;al%20Pictures" class="h-full bg-surface/75 backdrop-blur-md border border-primary/25 shadow-sm rounded-md p-gutter-sm flex flex-col items-center text-center justify-center gap-gutter-xs hover:border-primary hover:bg-surface/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change">
           <div class="w-8 h-8 rounded-full bg-primary/15 border border-primary/25 flex items-center justify-center text-secondary shrink-0">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
           </div>
-          <div class="flex flex-col min-w-0">
-            <span class="font-title text-title-md text-secondary" data-design-text-token="title-md">Email</span>
-            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Kirim Email</span>
+          <div class="flex flex-col w-full min-w-0">
+            <span class="font-title text-title-md text-secondary truncate" data-design-text-token="title-md">Email</span>
+            <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Kirim Email</span>
           </div>
         </a>
       </section>
@@ -446,7 +442,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         e.preventDefault();
       });
 
-      var revealTargets = document.querySelectorAll('main > section, main > footer, #tata-cara ol > li');
+      var revealTargets = document.querySelectorAll('main > section, main > footer, #tata-cara ol > li, .grid.grid-cols-3 > a');
       if (revealTargets.length) {
         revealTargets.forEach(function (el) {
           el.classList.add('reveal-on-scroll');
