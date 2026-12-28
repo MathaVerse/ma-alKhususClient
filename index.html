@@ -99,19 +99,15 @@
     [hidden] { display: none !important; }
     html { scroll-behavior: smooth; }
     html, body { touch-action: pan-x pan-y; }
-    @keyframes smoothReveal {
-      from {
-        opacity: 0;
-        transform: translateY(18px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    .reveal-smooth {
-      animation: smoothReveal 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 680ms cubic-bezier(0.22, 1, 0.36, 1), transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform;
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
     [data-component-id="card-interactive"] {
       transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease-out, border-color 180ms ease-out, box-shadow 220ms ease-out;
@@ -124,10 +120,10 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .reveal-smooth {
-        animation: none;
+      .reveal-on-scroll {
         opacity: 1;
         transform: none;
+        transition: none;
       }
       [data-component-id="card-interactive"]:hover,
       [data-component-id="card-interactive"]:active {
@@ -377,11 +373,35 @@
 
       var revealTargets = document.querySelectorAll('header > div:last-child, main > section, main > footer, nav > a, #tata-cara ol > li, .grid.grid-cols-3 > a');
       if (revealTargets.length) {
-        revealTargets.forEach(function (el, idx) {
-          el.classList.remove('reveal-on-scroll', 'is-visible');
-          el.classList.add('reveal-smooth');
-          el.style.animationDelay = Math.min(idx * 55, 385) + 'ms';
+        revealTargets.forEach(function (el) {
+          el.classList.remove('reveal-smooth', 'is-visible');
+          el.classList.add('reveal-on-scroll');
         });
+
+        if ('IntersectionObserver' in window) {
+          var observer = new IntersectionObserver(function (entries) {
+            var visibleIndex = 0;
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.style.transitionDelay = Math.min(visibleIndex * 55, 220) + 'ms';
+                entry.target.classList.add('is-visible');
+                visibleIndex += 1;
+                observer.unobserve(entry.target);
+              }
+            });
+          }, {
+            threshold: 0.08,
+            rootMargin: '0px 0px -24px 0px'
+          });
+
+          revealTargets.forEach(function (el) {
+            observer.observe(el);
+          });
+        } else {
+          revealTargets.forEach(function (el) {
+            el.classList.add('is-visible');
+          });
+        }
       }
     })();
   </script>
